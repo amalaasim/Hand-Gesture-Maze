@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand-Gesture Controlled Maze</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Realtime CV + A*</p>
+        <h1>Hand-Gesture Controlled Maze</h1>
+        <p class="lede">
+          Move your index finger in the air. The green target follows your
+          fingertip, and the player automatically chases it through the maze on
+          the current shortest path.
+        </p>
+      </section>
+
+      <section class="dashboard">
+        <div class="controls">
+          <div class="panel panel-actions">
+            <button id="toggle-game" class="button button-primary">
+              Start game
+            </button>
+            <button id="start-camera" class="button button-primary">
+              Start camera
+            </button>
+            <button id="stop-camera" class="button" disabled>
+              Stop camera
+            </button>
+            <button id="regen-maze" class="button button-accent">
+              Regenerate maze
+            </button>
+          </div>
+
+          <div class="panel panel-sliders">
+            <label class="field">
+              <span>Smoothing</span>
+              <input
+                id="smoothing"
+                type="range"
+                min="0"
+                max="0.92"
+                step="0.02"
+                value="0.68"
+              />
+            </label>
+            <label class="field">
+              <span>Dead zone</span>
+              <input
+                id="dead-zone"
+                type="range"
+                min="0"
+                max="0.12"
+                step="0.005"
+                value="0.03"
+              />
+            </label>
+            <label class="toggle">
+              <input id="show-overlay" type="checkbox" checked />
+              <span>Show camera overlay</span>
+            </label>
+          </div>
+
+          <div class="panel panel-status">
+            <p id="tracking-status">Game paused. Press Start game to begin.</p>
+            <p id="route-status">Generating maze…</p>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="stage">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="maze-canvas" width="1200" height="600"></canvas>
+          </div>
+          <div class="legend">
+            <span><i class="swatch swatch-player"></i>Player</span>
+            <span><i class="swatch swatch-exit"></i>Target</span>
+            <span><i class="swatch swatch-path"></i>Shortest path</span>
+            <span><i class="swatch swatch-finger"></i>Finger marker</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
